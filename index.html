@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoGain: Real-Time Automatic Gain Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>AutoGain</h1>
+  <p class="sub">Real-time automatic gain control. Quiet input is boosted, loud input is reduced. Use headphones with the microphone.</p>
 
+  <div class="card">
+    <h2>Input source</h2>
+    <div class="row">
+      <button class="sec on" id="mMic">Microphone</button>
+      <button class="sec" id="mFile">Audio file</button>
+      <button class="sec" id="pick" style="display:none">Choose file…</button>
+      <input type="file" id="file" accept="audio/*">
+      <span id="fname" class="badge" style="display:none"></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="go">Start</button>
+      <label><input type="checkbox" id="agc" checked> AGC on</label>
+      <span class="badge" id="gate">Idle</span>
+      <span class="badge" id="clip">No clipping</span>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Levels</h2>
+    <div class="m"><small><b>Input</b><span id="vin">-∞ dB</span></small><div class="bar"><i id="bin"></i></div></div>
+    <div class="m"><small><b>Applied gain</b><span id="vg">0 dB</span></small><div class="bar"><i id="bg" style="background:var(--acc)"></i></div></div>
+    <div class="m"><small><b>Output</b><span id="vout">-∞ dB</span></small><div class="bar"><i id="bout"></i></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Waveform: input vs output</h2>
+    <canvas id="scope" width="720" height="220"></canvas>
+    <div class="leg">Grey: input · Blue: output after gain</div>
+    <h2 style="margin-top:16px">Gain history</h2>
+    <canvas id="hist" width="720" height="220"></canvas>
+    <div class="leg">Dashed line: 0 dB (no change).</div>
+  </div>
+
+  <div class="card">
+    <h2>Presets and settings</h2>
+    <div class="row">
+      <button class="sec" data-p="speech">Speech</button>
+      <button class="sec" data-p="podcast">Podcast</button>
+      <button class="sec" data-p="music">Music</button>
+    </div>
+    <div class="grid">
+      <label class="s">Target level <span id="t_v"></span><input type="range" id="target" min="-40" max="-6" value="-18"></label>
+      <label class="s">Maximum gain <span id="mx_v"></span><input type="range" id="maxg" min="0" max="40" value="24"></label>
+      <label class="s">Attack (gain down) <span id="at_v"></span><input type="range" id="atk" min="10" max="500" value="50"></label>
+      <label class="s">Release (gain up) <span id="rl_v"></span><input type="range" id="rel" min="100" max="3000" value="800"></label>
+      <label class="s">Noise gate <span id="ng_v"></span><input type="range" id="gateT" min="-80" max="-30" value="-55"></label>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
